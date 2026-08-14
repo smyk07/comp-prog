@@ -83,28 +83,28 @@ public:
   in(const in &) = delete;
   in &operator=(const in &) = delete;
 
-  // io.read(&var);
-  template <typename T> bool read(T *out) {
+  // io.read(var);
+  template <typename T> bool read(T &out) {
     skip_ws();
 
     if (pos >= size)
       return false;
 
     if constexpr (std::is_same_v<T, std::string_view>) {
-      *out = read_token();
+      out = read_token();
     }
 
     else if constexpr (std::is_same_v<T, std::string>) {
-      *out = std::string(read_token());
+      out = std::string(read_token());
     }
 
     else if constexpr (std::is_same_v<T, char>) {
-      *out = data[pos++];
+      out = data[pos++];
     }
 
     else if constexpr (std::integral<T> || std::floating_point<T>) {
       std::string_view tok = read_token();
-      auto res = std::from_chars(tok.data(), tok.data() + tok.size(), *out);
+      auto res = std::from_chars(tok.data(), tok.data() + tok.size(), out);
 
       if (res.ec != std::errc{})
         throw std::runtime_error("clix::io: parse failure");
@@ -116,6 +116,9 @@ public:
 
     return true;
   }
+
+  // io.read(&var);
+  template <typename T> bool read(T *out) { return read(*out); }
 
   // type var = io.read();
   template <typename T>

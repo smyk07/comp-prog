@@ -17,7 +17,7 @@ clix::svec<u64, LIMIT> as{};
 u64 res{0};
 
 i32 main() {
-  io.read(&n);
+  io.read(n);
   io.read(as, n);
 
   for (u32 i = 1; i < as.size(); i++)
