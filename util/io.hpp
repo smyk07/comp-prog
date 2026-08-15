@@ -106,7 +106,7 @@ public:
       std::string_view tok = read_token();
       auto res = std::from_chars(tok.data(), tok.data() + tok.size(), out);
 
-      if (res.ec != std::errc{})
+      if (res.ec != std::errc{}) [[unlikely]]
         throw std::runtime_error("clix::io: parse failure");
     }
 
