@@ -205,9 +205,9 @@ public:
       buf.push_back(v);
     }
 
-    else if constexpr (std::is_same_v<T, std::string_view> ||
-                       std::is_same_v<T, std::string>) {
-      buf.insert(buf.end(), v.begin(), v.end());
+    else if constexpr (std::is_convertible_v<T, std::string_view>) {
+      std::string_view sv(v);
+      buf.insert(buf.end(), sv.begin(), sv.end());
     }
 
     else if constexpr (std::is_integral_v<T> || std::is_floating_point_v<T>) {

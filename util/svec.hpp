@@ -110,6 +110,8 @@ public:
   constexpr T *data() noexcept { return data_.data(); }
   constexpr const T *data() const noexcept { return data_.data(); }
 
+  constexpr void resize(std::size_t n) noexcept { size_ = n; }
+
   constexpr std::string_view get_sv() const noexcept
     requires std::same_as<T, char>
   {
