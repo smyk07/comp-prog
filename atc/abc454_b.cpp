@@ -4,7 +4,7 @@
 
 #include <cstdio>
 
-int n, m;
+int h, m;
 int ncounter;
 
 int cloth;
@@ -14,10 +14,10 @@ bool rep_clothes = false;
 bool has_duplicate = false;
 
 int main(void) {
-  scanf("%d %d", &n, &m);
-  ncounter = n;
+  scanf("%d %d", &h, &m);
+  ncounter = h;
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < h; i++) {
     scanf("%d", &cloth);
     if (clothes[cloth]) {
       has_duplicate = true;
@@ -25,7 +25,7 @@ int main(void) {
     clothes[cloth] = true;
   }
 
-  if (has_duplicate || m < n)
+  if (has_duplicate || m < h)
     goto q1no;
 
   printf("Yes\n");

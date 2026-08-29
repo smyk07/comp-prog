@@ -10,12 +10,12 @@
 
 using u32 = std::uint32_t;
 
-u32 n;
+u32 h;
 
 int main() {
-  std::scanf("%d", &n);
+  std::scanf("%d", &h);
 
-  for (u32 i = 1; i <= n; i++) {
+  for (u32 i = 1; i <= h; i++) {
     if (i % 3 == 0) {
       std::printf("Fizz\n");
       continue;

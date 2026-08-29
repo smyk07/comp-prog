@@ -16,7 +16,7 @@ using u64 = std::uint64_t;
 constexpr std::array<u32, 11> fs{1,   1,    2,     6,      24,     120,
                                  720, 5040, 40320, 362880, 3628800};
 
-u8 n;
+u8 h;
 
 std::array<u8, LIMIT> ps;
 std::array<u8, LIMIT> qs;
@@ -27,26 +27,26 @@ u64 rp{0}, rq{0};
 u64 res{0};
 
 int main() {
-  std::scanf("%" SCNu8, &n);
+  std::scanf("%" SCNu8, &h);
 
-  for (u8 i = 0; i < n; i++)
+  for (u8 i = 0; i < h; i++)
     std::scanf("%" SCNu8, &ps[i]);
 
-  for (u8 i = 0; i < n; i++)
+  for (u8 i = 0; i < h; i++)
     std::scanf("%" SCNu8, &qs[i]);
 
-  for (u8 i = 0; i < n; i++) {
+  for (u8 i = 0; i < h; i++) {
     trp = 0, trq = 0;
 
-    for (u8 j = i + 1; j < n; j++) {
+    for (u8 j = i + 1; j < h; j++) {
       if (ps[i] > ps[j])
         trp++;
       if (qs[i] > qs[j])
         trq++;
     }
 
-    rp += trp * fs[n - 1 - i];
-    rq += trq * fs[n - 1 - i];
+    rp += trp * fs[h - 1 - i];
+    rq += trq * fs[h - 1 - i];
   }
 
   if (rq > rp) {

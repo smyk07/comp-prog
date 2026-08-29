@@ -12,7 +12,7 @@
 
 constexpr u64 LIMIT = 300'000;
 
-u32 n, q;
+u32 h, q;
 u32 qi, x, y;
 
 u64 dec{0};
@@ -22,8 +22,8 @@ clix::ftree<LIMIT + 4> bit{cs};
 u64 t{0};
 
 i32 main() {
-  std::tie(n, q) = io.read<u32, 2>();
-  bit.update(0, n);
+  std::tie(h, q) = io.read<u32, 2>();
+  bit.update(0, h);
 
   for (u64 i = 0; i < q; i++) {
     io.read(&qi);
@@ -47,7 +47,7 @@ i32 main() {
       if (t > q) {
         io.write(0);
       } else {
-        io.write(n - bit.query(t - 1));
+        io.write(h - bit.query(t - 1));
       }
 
       io.newline();

@@ -10,21 +10,21 @@
 
 constexpr u64 LIMIT = 1'000'000;
 
-u64 n;
+u64 h;
 
 i32 main() {
-  io.read(&n);
+  io.read(&h);
 
-  io.write(n);
+  io.write(h);
   io.space();
 
-  while (n != 1) {
-    if (n % 2 == 0)
-      n /= 2;
+  while (h != 1) {
+    if (h % 2 == 0)
+      h /= 2;
     else
-      n = (n * 3) + 1;
+      h = (h * 3) + 1;
 
-    io.write(n);
+    io.write(h);
     io.space();
   }
 

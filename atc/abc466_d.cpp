@@ -7,7 +7,7 @@
 
 using i64 = long long;
 
-i64 n, m;
+i64 h, m;
 
 struct Grid {
 private:
@@ -64,9 +64,9 @@ public:
 i64 r, c;
 
 int main() {
-  std::scanf("%lld %lld", &n, &m);
+  std::scanf("%lld %lld", &h, &m);
 
-  Grid g{n};
+  Grid g{h};
 
   while (m-- > 0) {
     std::scanf("%lld %lld", &r, &c);

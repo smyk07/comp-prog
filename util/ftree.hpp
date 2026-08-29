@@ -3,6 +3,8 @@
  *    AKA Binary Indexed Tree
  */
 
+#pragma once
+
 #include "svec.hpp"
 #include "types.hpp"
 

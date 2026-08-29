@@ -7,7 +7,7 @@
 
 using i64 = long long;
 
-i64 n, m;
+i64 h, m;
 i64 color, size;
 
 // idx = color
@@ -15,9 +15,9 @@ i64 color, size;
 std::array<i64, 100> bs{};
 
 int main() {
-  std::scanf("%lld %lld", &n, &m);
+  std::scanf("%lld %lld", &h, &m);
 
-  while (n-- > 0) {
+  while (h-- > 0) {
     std::scanf("%lld", &color);
     std::scanf("%lld", &size);
     color--;

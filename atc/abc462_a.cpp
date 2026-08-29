@@ -1,5 +1,5 @@
 /*
- * https://atcoder.jp/contests/abc461/tasks/abc461_a
+ * https://atcoder.jp/contests/abc461/tasks/abc462_a
  */
 
 #include <array>

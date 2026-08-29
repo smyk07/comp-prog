@@ -5,21 +5,21 @@
 #include <cstdio>
 #include <print>
 
-int n;
+int h;
 
 int axe, owner;
 
 int map[101];
 
 int main(void) {
-  std::scanf("%d", &n);
+  std::scanf("%d", &h);
 
-  for (int i = 1; i <= n; i++) {
+  for (int i = 1; i <= h; i++) {
     std::scanf("%d", &axe);
     map[i] = axe;
   }
 
-  for (int i = 1; i <= n; i++) {
+  for (int i = 1; i <= h; i++) {
     std::scanf("%d", &owner);
 
     if (map[owner] != i) {

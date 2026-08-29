@@ -14,7 +14,7 @@
 
 constexpr u32 LIMIT = 100;
 
-u64 n;
+u64 h;
 std::string s;
 clix::svec<std::string, LIMIT> ss{};
 
@@ -23,9 +23,9 @@ std::unordered_map<std::string, u64> sm;
 u64 res{0};
 
 i32 main() {
-  io.read(n);
+  io.read(h);
 
-  while (n-- > 0) {
+  while (h-- > 0) {
     io.read(s);
     std::transform(s.begin(), s.end(), s.begin(),
                    [](auto c) { return std::tolower(c); });

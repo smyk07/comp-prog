@@ -11,14 +11,14 @@
 
 constexpr u64 LIMIT = 200'000;
 
-u64 n;
+u64 h;
 clix::svec<u64, LIMIT> as{};
 
 u64 res{0};
 
 i32 main() {
-  io.read(n);
-  io.read(as, n);
+  io.read(h);
+  io.read(as, h);
 
   for (u32 i = 1; i < as.size(); i++)
     if (as[i] < as[i - 1]) {

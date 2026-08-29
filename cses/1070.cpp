@@ -11,34 +11,34 @@
 
 constexpr u64 LIMIT = 1'000'000;
 
-u64 n;
+u64 h;
 
 clix::svec<u32, LIMIT> p{};
 
 i32 main() {
-  io.read(n);
+  io.read(h);
 
-  if (n == 1) {
+  if (h == 1) {
     io.write(1);
     return 0;
   }
 
-  if (n <= 3) {
+  if (h <= 3) {
     io.write("NO SOLUTION");
     return 0;
   }
 
-  if (n == 4) {
+  if (h == 4) {
     io.write("2 4 1 3");
     return 0;
   }
 
-  p.resize(n);
+  p.resize(h);
 
   auto eit = p.begin();
   auto mit = p.begin() + (p.size() / 2);
 
-  for (u64 i = n; i > 0; i--) {
+  for (u64 i = h; i > 0; i--) {
     if (i % 2 == 0)
       *eit = i, eit++;
     else

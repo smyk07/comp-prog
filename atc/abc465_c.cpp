@@ -12,17 +12,17 @@ constexpr u32 LIMIT = 500000;
 
 std::array<u32, LIMIT * 2> a{};
 
-u32 n;
+u32 h;
 std::array<char, LIMIT + 1> s;
 
 int main() {
-  std::scanf("%d %s", &n, s.data());
+  std::scanf("%d %s", &h, s.data());
 
-  auto itb = a.begin() + n;
-  auto itf = a.begin() + n + 1;
+  auto itb = a.begin() + h;
+  auto itf = a.begin() + h + 1;
   bool d = false;
 
-  for (u32 k = 1; k <= n; k++) {
+  for (u32 k = 1; k <= h; k++) {
     if (s[k - 1] == 'o') {
       d ^= true;
       *(d ? (itf++) : (itb--)) = k;
