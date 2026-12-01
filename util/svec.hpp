@@ -119,6 +119,12 @@ public:
     return std::string_view{data(), static_cast<std::size_t>(end_it - data())};
   }
 
+  constexpr operator std::string_view() const
+    requires std::same_as<T, char>
+  {
+    return {data(), size()};
+  }
+
   constexpr void clear() noexcept { size_ = 0, data_[0] = T{}; }
 };
 

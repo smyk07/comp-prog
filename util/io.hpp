@@ -205,6 +205,13 @@ public:
       buf.push_back(v);
     }
 
+    else if constexpr (std::is_same_v<T, bool>) {
+      if (v)
+        buf.push_back('1');
+      else
+        buf.push_back('0');
+    }
+
     else if constexpr (std::is_convertible_v<T, std::string_view>) {
       std::string_view sv(v);
       buf.insert(buf.end(), sv.begin(), sv.end());

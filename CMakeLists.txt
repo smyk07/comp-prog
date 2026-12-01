@@ -18,6 +18,7 @@ file(GLOB_RECURSE PROBLEM_SOURCES
   CONFIGURE_DEPENDS
   ${CMAKE_SOURCE_DIR}/atc/*.cpp
   ${CMAKE_SOURCE_DIR}/cses/*.cpp
+  ${CMAKE_SOURCE_DIR}/aoc/*.cpp
 )
 
 foreach(src ${PROBLEM_SOURCES})
